@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuyển Đại Lý Momoji - Sắc Màu MOMO</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        /* Định nghĩa biến màu (Tối ưu hóa màu sắc thương hiệu) */
+        :root {
+            --cta-orange: #FF6600;      /* Màu cam rực rỡ cho CTA chính */
+            --navy-blue: #003366;       /* Màu xanh đậm (Momoji) cho nền tiêu đề và CTA phụ */
+            --bright-yellow: #FFCC00;   /* Màu vàng sáng cho chữ tiêu đề trên nền xanh đậm */
+            --highlight-pink: #FFF5F9;  /* Màu hồng nhạt, ấm áp, cho nền phụ */
+            --text-color: #333333;      /* Màu chữ tối */
+        }
+
+        /* CSS CHUNG */
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f7f7f7; 
+            color: var(--text-color);
+        }
+        .page-section {
+            width: 100%;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        .section-padding {
+            padding: 50px 0; 
+        }
+        h2 {
+            font-size: 2.2em; 
+            font-weight: 900; 
+            text-align: center;
+            margin-bottom: 10px;
+            color: var(--navy-blue);
+            text-transform: uppercase;
+        }
+        #momoji-top-seller h2 {
+             color: var(--cta-orange); 
+        }
+        .section-subtitle {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+            color: #666;
+            font-weight: 600;
+        }
+        .cta-button {
+            background-color: var(--cta-orange);
+            color: white;
+            font-weight: 700; 
+            text-transform: uppercase;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(255, 102, 0, 0.4); 
+            transition: background-color 0.3s, transform 0.2s;
+            cursor: pointer;
+        }
+        .cta-button:hover {
+            background-color: #e65c00;
+            transform: translateY(-2px);
+        }
+        .cta-button i {
+             margin-right: 8px;
+        }
+
+        /* --- 1. HEADER (Logo Căn Giữa) --- */
+        .header-sticky {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: white;
+            padding: 10px 20px; 
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-logo-container {
+            flex-grow: 1; 
+            text-align: center; 
+        }
+        .header-hotline {
+            flex-shrink: 0; 
+            text-decoration: none;
+            color: var(--cta-orange); 
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+            font-size: 1.1em;
+        }
+        .header-hotline i {
+            margin-right: 5px;
+        }
+        .logo-img {
+            max-height: 55px; 
+        }
+
+        /* --- 2. HERO SECTION --- */
+        .hero-image-full {
+             width: 100%;
+             height: auto;
+             display: block;
+        }
+        .hero-title-box {
+            background-color: var(--navy-blue);
+            text-align: center;
+            padding: 20px 10px;
+        }
+        .hero-title {
+            color: var(--bright-yellow);
+            font-size: 28px; 
+            font-weight: 900;
+            line-height: 1.2;
+            margin: 0;
+            text-transform: uppercase;
+        }
+        .cta-button.hero-cta {
+            border-radius: 0;
+            margin: 0;
+            font-size: 1.8em; 
+            padding: 22px 25px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+        }
+        .detail-link {
+             padding: 0 !important;
+        }
+        
+        /* --- 3. TOP SELLER SECTION --- */
+        #momoji-top-seller {
+             padding: 50px 0;
+             background-color: white;
+        }
+        .top-seller-banner {
+            width: 100%; 
+            height: auto; 
+            display: block; 
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        .detail-story-link {
+            margin-top: 30px;
+            text-align: center;
+        }
+        .cta-button.story-cta {
+            background-color: var(--navy-blue);
+            display: inline-block; 
+            width: auto;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            font-size: 1.2em;
+        }
+        .cta-button.story-cta:hover {
+            background-color: #005099;
+        }
+
+        /* --- 4. PRODUCT DETAILS & WHY US --- */
+        #product-details {
+             background-color: white;
+        }
+        #why-us {
+            background-color: var(--highlight-pink);
+        }
+        .proof-grid {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .proof-item {
+            flex: 1;
+            text-align: center;
+            padding: 25px;
+            background-color: white; 
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .proof-item img {
+            max-height: 80px;
+            margin-bottom: 15px;
+        }
+        .proof-item h3 {
+            color: var(--navy-blue);
+            font-size: 1.4em;
+            font-weight: 800;
+            margin-top: 0;
+        }
+        .proof-item i {
+            font-size: 3em; 
+            color: var(--cta-orange);
+            margin-bottom: 15px;
+        }
+        
+        /* --- 5. LEAD CAPTURE (PHẦN FORM ĐĂNG KÝ) --- */
+        #lead-capture {
+            /* Giữ màu nền cam (hoặc điều chỉnh theo ảnh gốc) */
+            background-color: #f7f7f7; /* Đặt lại thành nền nhạt nếu form nằm trên nền đó */
+            padding: 60px 0;
+        }
+        .lead-form-box {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            /* Thêm viền cam nhẹ ngoài form để khớp với ảnh gốc */
+            border: 4px solid var(--cta-orange); 
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15), 0 0 0 5px #fef2f5; /* Hiệu ứng viền nổi bật và nền hồng nhạt */
+        }
+        .lead-form-box h3 {
+            text-align: center;
+            /* GIẢM CỠ CHỮ */
+            color: #000; 
+            font-size: 1.4em; /* ĐÃ GIẢM */
+            font-weight: 900; 
+            margin-top: 0;
+            margin-bottom: 20px; /* Giảm nhẹ khoảng cách */
+            text-transform: uppercase;
+        }
+        .form-group {
+             margin-bottom: 12px; /* Giảm nhẹ khoảng cách giữa các ô */
+        }
+        .lead-form-box input {
+            width: 100%;
+            /* GIẢM PADDING CHO CHIỀU CAO Ô NHỎ HƠN */
+            padding: 12px; 
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+            /* GIẢM CỠ CHỮ */
+            font-size: 0.9em; 
+            font-weight: 600; 
+            color: var(--text-color);
+        }
+        .lead-form-box input:focus {
+             border-color: var(--cta-orange);
+             outline: none;
+        }
+        .cta-button.large {
+            /* GIẢM CỠ CHỮ VÀ PADDING CHO NÚT CTA */
+            background-color: var(--cta-orange);
+            font-size: 1.2em; /* ĐÃ GIẢM */
+            padding: 14px; /* ĐÃ GIẢM */
+            font-weight: 900; 
+            box-shadow: 0 4px 10px rgba(255, 102, 0, 0.5);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2); 
+        }
+        .cta-button.large:hover {
+            background-color: #e65c00;
+        }
+
+        /* --- 6. THANK YOU PAGE --- */
+        #thank-you-page {
+             display: none; 
+             min-height: 80vh;
+             justify-content: center;
+             align-items: center;
+             background-color: white;
+             text-align: center;
+             flex-direction: column;
+        }
+        .thank-you-box {
+            padding: 40px;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .ty-heading {
+            color: #28a745; 
+        }
+        .zalo-cta {
+            background-color: #0084ff; 
+            color: white;
+            display: inline-block;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .zalo-cta i {
+            margin-right: 8px;
+        }
+
+        /* --- 7. FOOTER --- */
+        footer {
+            background-color: var(--navy-blue);
+            color: white;
+            padding: 40px 0;
+            font-size: 0.9em;
+        }
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+        }
+        .footer-col {
+            flex: 1;
+        }
+        .footer-col h4 {
+            color: var(--bright-yellow);
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            font-weight: 700;
+        }
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+        }
+        .footer-col ul li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .footer-col ul li i {
+            margin-right: 10px;
+            color: var(--cta-orange);
+        }
+        .footer-col a {
+            color: white;
+            text-decoration: none;
+        }
+        .social-links a {
+            font-size: 1.5em;
+            margin-right: 15px;
+            color: white;
+        }
+
+        /* --- STICKY MOBILE CTA --- */
+        .sticky-cta-mobile {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--navy-blue);
+            color: var(--bright-yellow);
+            text-align: center;
+            padding: 15px 0;
+            font-size: 1.2em;
+            font-weight: bold;
+            text-decoration: none;
+            z-index: 10;
+            display: none; 
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.3);
+        }
+        .sticky-cta-mobile i {
+            margin-right: 10px;
+        }
+
+        /* Media Queries (Responsive) */
+        @media (max-width: 768px) {
+            h2 { font-size: 1.6em; }
+            .hero-title { font-size: 20px; }
+            .header-hotline { font-size: 0.9em; }
+            .cta-button.hero-cta { font-size: 1.3em; padding: 18px; }
+            .cta-button.large { font-size: 1.2em; }
+            
+            .proof-grid { flex-direction: column; gap: 20px; }
+            .footer-grid { flex-direction: column; gap: 20px; }
+            
+            .sticky-cta-mobile { display: block; } 
+            
+            .detail-link a[style*="width: 450px"] { width: 90% !important; }
+             
+             #momoji-top-seller .container, #hero .container {
+                 padding: 0;
+             }
+        }
+    </style>
+</head>
+<body>
+
+<div id="landing-page" class="page-section">
+    
+    <header class="header-sticky">
+        <div class="header-logo-container">
+            <img src="images/logo_momoji.png" 
+                 alt="Logo Momoji" 
+                 class="logo-img" 
+                 style="border: none;">
+        </div>
+        
+    </header>
+
+    <section id="hero">
+        <div class="container" style="padding: 0;">
+             <img src="images/banner_tuyen_dai_ly.webp" 
+                 alt="Banner Tuyển Đại Lý Momoji" 
+                 class="hero-image-full" 
+                 style="border: none;">
+        </div>
+        
+        <div class="hero-title-box">
+            <h1 class="hero-title">MOMOJI KÊU GỌI ĐỐI TÁC: CÙNG KHƠI DẬY DOANH SỐ, BẮT ĐẦU NGAY VỚI NỀN TẢNG VỮNG CHẮC!</h1>
+        </div>
+        
+        <div class="container detail-link">
+            <a href="#lead-capture" class="cta-button hero-cta">
+                 ĐĂNG KÝ NHẬN TƯ VẤN ĐẠI LÝ NGAY TẠI ĐÂY!
+            </a>
+        </div>
+    </section>
+    
+    <section id="momoji-top-seller">
+        <div class="container" style="text-align: center;">
+            
+            <h2>
+                TÃ BỈM MOMOJI - TOP 1 BÁN CHẠY TRÊN SÀN THƯƠNG MẠI ĐIỆN TỬ
+            </h2>
+            
+            <div class="image-wrapper full-width-image" style="margin: 0; padding: 0;">
+                <img src="images/block2.webp" 
+                     alt="Momoji Việt Nam thuộc top bán chạy của Bỉm Yubest"
+                     class="top-seller-banner"> 
+            </div>
+            
+            <div class="detail-story-link">
+                <a href="https://momojivietnam.com/" class="cta-button story-cta" target="_blank">
+                    <i class="fas fa-eye"></i> XEM CHI TIẾT THÔNG TIN VÀ CÂU CHUYỆN THƯƠNG HIỆU
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="product-details" class="section-padding">
+        <div class="container">
+            <h2>BỈM MOMOJI: ÊM ÁI CHO BÉ, AN TÂM CHO MẸ</h2>
+            <p class="section-subtitle">Khám phá những ưu điểm vượt trội giúp Momoji trở thành lựa chọn hàng đầu của hàng triệu bà mẹ.</p>
+
+            <div class="proof-grid">
+                <div class="proof-item">
+                    <i class="fas fa-wind"></i> 
+                    <h3>CÔNG NGHỆ AIR DRY ĐỘC QUYỀN</h3>
+                    <p>Bề mặt bỉm siêu thoáng khí, giúp thoát ẩm tối đa, ngăn ngừa hăm tã hiệu quả, mang lại cảm giác khô ráo cả ngày lẫn đêm.</p>
+                </div>
+                <div class="proof-item">
+                    <i class="fas fa-tint"></i> 
+                    <h3>SIÊU MỀM MỊN, NÂNG NIU LÀN DA BÉ</h3>
+                    <p>Chất liệu vải không dệt cao cấp, mềm mại như lụa, không gây cọ xát hay kích ứng cho làn da nhạy cảm của bé.</p>
+                </div>
+                <div class="proof-item">
+                    <i class="fas fa-shield-alt"></i> 
+                    <h3>THẤM HÚT VƯỢT TRỘI & CHỐNG TRÀN</h3>
+                    <p>Lõi thấm hút đa lớp với hạt SAP cao cấp, khóa ẩm hiệu quả, giữ bề mặt luôn khô thoáng gấp nhiều lần, chống tràn tuyệt đối.</p>
+                </div>
+            </div>
+            
+            <div class="detail-link" style="margin-top: 50px; text-align: center;">
+                <a href="#lead-capture" class="cta-button" style="background-color: var(--cta-orange); width: 450px; display: inline-block;">
+                    <i class="fas fa-hand-pointer"></i> TÌM HIỂU THÊM VỀ SẢN PHẨM & CHÍNH SÁCH NHẬP HÀNG!
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="why-us" class="section-padding">
+        <div class="container">
+            
+            <div style="text-align: center; margin-bottom: 20px;">
+                <img src="images/block1.webp" 
+                     alt="Hệ sinh thái Momoji" 
+                     style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+            </div>
+            <h2>MOMOJI - HỆ SINH THÁI MẸ & BÉ CHUẨN VIỆT, CHUẨN YÊU THƯƠNG</h2>
+            
+            <div class="proof-grid">
+                <div class="proof-item">
+                    <i class="fas fa-star"></i>
+                    <h3>CHẤT LƯỢNG VÀNG - HÀNG TRIỆU MẸ TIN DÙNG </h3>
+                    <p>Sản phẩm được kiểm nghiệm nghiêm ngặt, khẳng định chất lượng vượt trội. Độ tin cậy cao từ cộng đồng mẹ Việt là lợi thế bán hàng tuyệt đối.</p>
+                </div>
+                <div class="proof-item">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>HỖ TRỢ HÌNH ẢNH TRUYỀN THÔNG MARKETING</h3>
+                    <p>Cung cấp trọn bộ hình ảnh, video chuyên nghiệp, nội dung sáng tạo, giúp Đại lý nổi bật và dễ dàng tiếp cận khách hàng tiềm năng.</p>
+                </div>
+                <div class="proof-item">
+                    <i class="fas fa-handshake"></i>
+                    <h3>KINH DOANH BỀN VỮNG & ĐỒNG HÀNH ĐÁNG TIN CẬY</h3>
+                    <p>Cam kết giữ giá nghiêm ngặt, đảm bảo lợi nhuận ổn định. MOMOJI luôn song hành hỗ trợ mọi mặt, xây dựng mối quan hệ đối tác tin cậy để cùng bạn phát triển vững mạnh, dài lâu.</p>
+                </div>
+            </div>
+            <div class="detail-link" style="margin-top: 50px; text-align: center;">
+                <a href="#lead-capture" class="cta-button" style="display: inline-block;">
+                    ĐĂNG KÝ NHẬN NGAY GÓI HỖ TRỢ ĐẠI LÝ!
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <section id="lead-capture">
+        <div class="container">
+            <div class="lead-form-box">
+                <h3>ĐĂNG KÝ NHẬN TƯ VẤN & CƠ HỘI HỢP TÁC TỐT NHẤT<h3>
+                
+                <form id="lead-form-submit">
+                    <div class="form-group"><input type="text" name="ho_ten" placeholder="Họ Tên Của Bạn" required></div>
+                    <div class="form-group"><input type="tel" name="sdt" placeholder="Số Điện Thoại (Zalo)" required></div>
+                    <button type="submit" class="cta-button large">TRỞ THÀNH ĐẠI LÝ MOMOJI NGAY!</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<div id="thank-you-page" class="page-section">
+    <div class="thank-you-box" style="max-width: 600px;">
+        <h2 class="ty-heading"><i class="fas fa-check-circle" style="margin-right: 10px;"></i>CHÚC MỪNG! ĐĂNG KÝ THÀNH CÔNG</h2>
+        <p style="font-size: 1.1em; font-weight: 500;">
+            Chúng tôi đã nhận được thông tin của bạn. Nhân viên của MOMOJI sẽ liên hệ lại qua điện thoại/Zalo để hỗ trợ bạn trong thời gian sớm nhất.
+        </p>
+        
+        <h3>CẦN TƯ VẤN HOẶC CÒN BẤT KỲ THẮC MẮC NÀO?</h3>
+
+        <a href="https://zalo.me/0377001189" target="_blank" class="zalo-cta">
+            <i class="fab fa-weixin"></i> CHAT ZALO NGAY VỚI TƯ VẤN VIÊN (24/7)
+        </a>
+
+        <small style="display: block; margin-top: 10px;">Hoặc gọi Hotline 0377001189 để được hỗ trợ nhanh nhất.</small>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+            </div>
+            <div class="footer-col">
+                <h4>LIÊN HỆ TRỰC TIẾP</h4>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Địa chỉ: Căn 08- Tòa A4, Chung Cư An Bình, Phường Cổ Nhuế 1, Quận Bắc Từ Liêm, Hanoi, Vietnam</li>
+                    <li><i class="fas fa-phone-alt"></i> Hotline: <a href="tel: 0377001189"> 0377.001.189</a></li>
+                    <li><i class="fas fa-envelope"></i> Email: <a href="mailto: sm@momojivietnam.com"> sm@momojivietnam.com</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>KẾT NỐI VỚI MOMOJI</h4>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/tabimmomojivn/" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+                    
+                    <a href="https://www.tiktok.com/@momoji_xinchao" target="_blank" title="TikTok"><i class="fab fa-tiktok"></i></a> 
+                    
+                    <a href="#" target="_blank" title="Shopee"><i class="fas fa-shopping-cart"></i></a> 
+                    
+                    <a href="https://zalo.me/0377001189" target="_blank" title="Zalo"><i class="fab fa-weixin"></i></a> 
+                    
+                    <a href="#" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<a href="#lead-capture" class="sticky-cta-mobile">
+    <i class="fas fa-hand-pointer"></i> ĐĂNG KÝ HỢP TÁC NGAY!
+</a>
+
+<script>
+    // ******************************************************************************************************************
+    // * URL APPS SCRIPT
+    // ******************************************************************************************************************
+    // !!! THAY ĐỔI URL NÀY BẰNG URL APP SCRIPT CỦA BẠN !!!
+    const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzmYBf_puGSyfHKuYNPqq-ESzCacO8gf2WOofx_PBu6k6dDvXG60J4vhg5EzD3lxvEL6A/exec'; 
+
+    // Hàm chuyển từ Landing Page sang Thank You Page
+    function showThankYouPage() {
+        document.getElementById('landing-page').style.display = 'none';
+        document.getElementById('thank-you-page').style.display = 'flex';
+        window.scrollTo(0, 0); 
+    }
+
+    // Xử lý Form Submission
+    document.getElementById('lead-form-submit').addEventListener('submit', async function(e) {
+        e.preventDefault(); 
+        
+        const form = e.target;
+        const submitButton = form.querySelector('button[type="submit"]');
+        
+        const formData = new FormData(form);
+        const data = {};
+        formData.forEach((value, key) => data[key] = value);
+
+        // Bật trạng thái loading
+        const originalButtonText = submitButton.textContent;
+        submitButton.textContent = 'Đang Gửi...';
+        submitButton.disabled = true;
+        submitButton.style.opacity = 0.7;
+
+        // Xóa mọi thông báo lỗi cũ
+        const oldError = form.querySelector('.error-message');
+        if (oldError) oldError.remove();
+
+        // Thử gửi dữ liệu (có cơ chế thử lại - retry)
+        const MAX_RETRIES = 3;
+        const BASE_DELAY = 1000;
+        let lastError = null;
+
+        for (let i = 0; i < MAX_RETRIES; i++) {
+            try {
+                const response = await fetch(GAS_WEB_APP_URL, {
+                    method: 'POST',
+                    mode: 'cors', 
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: new URLSearchParams(data).toString()
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+
+                if (result.result === 'success') {
+                    showThankYouPage();
+                    return; // Gửi thành công
+                } else {
+                    throw new Error(result.message);
+                }
+            } catch (error) {
+                lastError = error;
+                if (i < MAX_RETRIES - 1) {
+                    // Chờ và thử lại
+                    await new Promise(resolve => setTimeout(resolve, BASE_DELAY * Math.pow(2, i)));
+                }
+            }
+        }
+
+
+        // Nếu tất cả các lần thử đều thất bại, hiển thị lỗi
+        console.error('Lỗi khi gửi form:', lastError);
+        const errorMessage = document.createElement('div');
+        errorMessage.className = 'error-message';
+        errorMessage.style.cssText = 'padding: 10px; background-color: #fdd; color: #a00; border-radius: 5px; margin-top: 15px; font-size: 0.9em;';
+        errorMessage.textContent = 'Gửi thất bại. Vui lòng thử lại hoặc gọi Hotline 0377001189.';
+        form.appendChild(errorMessage);
+        
+        // Khôi phục trạng thái nút
+        submitButton.textContent = originalButtonText;
+        submitButton.disabled = false;
+        submitButton.style.opacity = 1;
+    });
+</script>
+</body>
+</html>
